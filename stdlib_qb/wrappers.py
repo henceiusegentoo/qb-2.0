@@ -1,0 +1,2 @@
+cout = print
+cin = input
