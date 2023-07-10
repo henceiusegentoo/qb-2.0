@@ -1,10 +1,16 @@
-@entry
-main = 
-    [1, 2, 3] |> map(power_two) |> list |> print
+# An example for caesar encryption in qb
 
-power_two :: int -> int
-power_two x = 
-    return x * x
+alphabet = "abcdefghijklmnopqrstuvwxyz"
 
-mogus = 
-    return 1
+caesar string, shift_factor =
+    encrypted = ""
+
+    for char in string:
+        if char in alphabet:
+            index = char |> alphabet.index
+            new_index = (index + shift_factor) % 26
+            encrypted += alphabet[new_index]
+        else:
+            encrypted += char
+
+    return encrypted

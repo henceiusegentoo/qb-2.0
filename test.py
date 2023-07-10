@@ -1,10 +1,16 @@
-def main():
-    print(list(map(power_two, [1, 2, 3])))
+# An example for caesar encryption in qb
 
-def power_two(x: int) -> int:
-    return x * x
+alphabet = "abcdefghijklmnopqrstuvwxyz"
 
-def mogus():
-    return 1
-if __name__ == "__main__":
-	main()
+def caesar(string, shift_factor):
+    encrypted = ""
+
+    for char in string:
+        if char in alphabet:
+            index = alphabet(char).index
+            new_index = (index + shift_factor) % 26
+            encrypted += alphabet[new_index]
+        else:
+            encrypted += char
+
+    return encrypted
