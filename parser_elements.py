@@ -2,7 +2,8 @@ import pyparsing as pp
 
 name = pp.Word(pp.alphas, pp.alphanums + "_")
 number = pp.Word(pp.nums) | pp.Word(pp.nums + ".")
-string = pp.QuotedString('"', escChar='\\') | pp.QuotedString("'", escChar='\\')
+string = pp.QuotedString('"', escChar='\\', unquote_results=False) | pp.QuotedString(
+    "'", escChar='\\', unquote_results=False)
 comma = pp.Literal(",")
 arrow_right = pp.Keyword("->")
 double_plus = pp.Literal("++")
@@ -103,9 +104,9 @@ function_call = (
 )
 
 pipe_expression = (
-    pp.Group((function_call | _list | encapsulated | string | number | name))
+    pp.Group((string | function_call | _list | encapsulated | number | name))
     + pp.OneOrMore(pipe_operator.suppress()
-    + pp.Group((function_call | _list | encapsulated | string | number | name)))
+    + pp.Group((string | function_call | _list | encapsulated | number | name)))
 )
 
 entry_point = (
