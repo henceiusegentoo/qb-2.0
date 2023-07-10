@@ -33,10 +33,10 @@ def better_signature(code: str) -> str:
         params = [f"{param[0]}: {param[1]}" for param in params]
         params = ', '.join(params)
 
-        replacement = f"def {name_def}({params}) -> {return_type}:"
+        replacement = f"def {name_def}({params}) -> {return_type}:\n"
         replacements.append((_slice, replacement))
 
     for _slice, replacement in replacements:
         code = code.replace(_slice, replacement)
-        
+
     return code

@@ -63,13 +63,13 @@ def alternative_definitions(code: str) -> str:
     replacements = []
 
     for lexed, start, end in results:
-        _slice = code[start:end]
+        _slice = code[start:end].lstrip()
 
         if len(lexed) == 2:
-            replacement = f"def {lexed[0]}({', '.join(lexed[1])}):"
+            replacement = f"def {lexed[0]}({', '.join(lexed[1])}):\n"
 
         else:
-            replacement = f"def {lexed[0]}():"
+            replacement = f"def {lexed[0]}():\n"
 
         replacements.append((_slice, replacement))
 

@@ -1,7 +1,10 @@
+@entry
 main = 
-    nums = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    [1, 2, 3] |> map(power_two) |> list |> print
 
-    nums |> map(power_two) |> list |> print
+power_two :: int -> int
+power_two x = 
+    return x * x
 
-if __name__ == '__main__':
-    main()
+mogus = 
+    return 1

@@ -18,8 +18,10 @@ equal_sign = pp.Literal("=")
 pipe_operator = pp.Literal("|>")
 open_bracket = pp.Literal("[")
 close_bracket = pp.Literal("]")
+eol = pp.line_end.suppress()
+line_start = pp.line_start.suppress()
 
-function_keyword = pp.Keyword("fn")
+function_keyword = pp.Keyword("fn") | pp.Keyword("def")
 
 _list = (
     open_bracket
@@ -52,6 +54,7 @@ full_function_definition = (
     + pp.Group(pp.Optional(pp.delimited_list(name, delim=comma)))
     + close_parenthesis.suppress()
     + colon.suppress()
+    + eol
 )
 
 up_one = (
@@ -76,13 +79,15 @@ type_signature = (
     + pp.Group(name
     + arrow_right.suppress()
     + name
-    + pp.ZeroOrMore(arrow_right.suppress() + name))
+    + pp.Optional(pp.OneOrMore(arrow_right.suppress() + name)))
 )
 
 alternative_function_definition = (
-    name
+    line_start
+    + name
     + pp.Optional(pp.Group(pp.delimitedList(name, delim=comma)))
     + equal_sign.suppress()
+    + eol
 )
 
 full_signature = (
@@ -101,4 +106,10 @@ pipe_expression = (
     pp.Group((function_call | _list | encapsulated | string | number | name))
     + pp.OneOrMore(pipe_operator.suppress()
     + pp.Group((function_call | _list | encapsulated | string | number | name)))
+)
+
+entry_point = (
+    pp.Keyword("@entry")
+    + (eol | (open_parenthesis.suppress() + pp.SkipTo(close_parenthesis) + close_parenthesis.suppress()))
+    + function_definition
 )

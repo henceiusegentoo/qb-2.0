@@ -1,7 +1,10 @@
-def main(): 
-    def nums(): [1, 2, 3, 4, 5, 6, 7, 8, 9]
+def main():
+    print(list(map(power_two, [1, 2, 3])))
 
-    print(list(map(power_two, nums)))
+def power_two(x: int) -> int:
+    return x * x
 
-if __def name__():= '__main__':
-    main()
+def mogus():
+    return 1
+if __name__ == "__main__":
+	main()
