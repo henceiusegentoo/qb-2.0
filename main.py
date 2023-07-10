@@ -1,16 +1,37 @@
-from keyword_replacement import keyword_replacement
-from better_range import better_range
-from better_functions import better_signature
-from pipe_expression import pipe_expressions
-from entry_point_management import manage_entry_point
+import sys
+import os
+from compiler_functions.keyword_replacement import keyword_replacement
+from compiler_functions.better_range import better_range
+from compiler_functions.better_functions import better_signature
+from compiler_functions.pipe_expression import pipe_expressions
+from compiler_functions.entry_point_management import manage_entry_point
 
-def main() -> None:
-    file_name = "test"
-    code = read(file_name + ".qb")
+def main(args) -> None:
+    main_file = "main.qb"
+    files = []
+    run = False
 
-    code = compile_chain(code)
+    for arg in args:
+        match arg:
+            case "-r":
+                run = True
 
-    write(file_name + ".py", code)
+            case "-m":
+                main_file = args[args.index(arg) + 1]
+
+            case _:
+                files.append(arg)
+
+    if not files:
+        files = [file for file in os.listdir() if file.endswith(".qb")]
+    
+    for file in files:
+        code = read(file)
+        code = compile_chain(code)
+        write(file[:-3] + ".py", code)
+
+    if run:
+        os.system(f"python {main_file[:-3]}.py")
 
 def read(file_name: str) -> str:
     with open(file_name, "r") as file:
@@ -30,4 +51,4 @@ def compile_chain(code: str) -> str:
     return code
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
