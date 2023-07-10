@@ -1,4 +1,4 @@
-from parser_elements import *
+from compiler_functions.parser_elements import *
 
 def better_range(code: str) -> str:
     has_left = lambda x: x[0][0] != ".."

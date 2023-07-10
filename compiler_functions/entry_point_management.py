@@ -1,4 +1,4 @@
-from parser_elements import *
+from compiler_functions.parser_elements import *
 
 def manage_entry_point(code: str) -> str:
     results = list(entry_point.scan_string(code))

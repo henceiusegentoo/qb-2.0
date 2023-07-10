@@ -1,4 +1,4 @@
-from parser_elements import *
+from compiler_functions.parser_elements import *
 
 def pipe_expressions(code: str) -> str:
     result = pipe_expression.scan_string(code)

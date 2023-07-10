@@ -1,4 +1,4 @@
-from parser_elements import *
+from compiler_functions.parser_elements import *
 
 def better_signature(code: str) -> str:
     results = full_signature.scan_string(code)

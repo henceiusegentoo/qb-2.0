@@ -1,4 +1,4 @@
-from parser_elements import *
+from compiler_functions.parser_elements import *
 
 def lambda_expressions(code: str) -> str:
     # Scan the code for lambda expressions
