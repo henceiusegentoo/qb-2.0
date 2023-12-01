@@ -20,11 +20,14 @@ def raise_errors_and_warnings(code):
 
     function_definitions = ["def", "lambda"]
     function_error = (
-        "When defining a function, use the 'fn' keyword instead of 'def' or 'lambda'"
+        "When defining a function, use the 'fn' keyword instead of 'def' or 'lambda' like so: 'fn x -> x ** 2'"
     )
 
     not_operator = "<>"
     not_error = "When checking for inequality, use the '<>' operator instead of '!='"
+
+    range_usage = "range"
+    range_error = "When generating a range, use the '..' operator instead of the range function like so: '1..10'"
 
     for operator in shifting_operators:
         if operator in code:
@@ -40,6 +43,9 @@ def raise_errors_and_warnings(code):
 
     if not_operator in code:
         warn(SyntaxWarning(not_error))
+
+    if range_usage in code:
+        warn(SyntaxWarning(range_error))
 
 
 def get_imports():
