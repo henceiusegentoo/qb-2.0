@@ -4,6 +4,7 @@ import os
 from compiler_functions.pipe_operator import manage_pipes
 from compiler_functions.string_cryptography import encrypt_strings, decrypt_strings
 from compiler_functions.cleaner import preprocess
+from compiler_functions.keyword_replacement import better_range, replace_keywords
 
 
 def main(args):
@@ -27,6 +28,8 @@ def main(args):
     encrypted_strings = encrypted[1]
 
     code = preprocess(code)
+    code = replace_keywords(code)
+    code = better_range(code)
     code = manage_pipes(code)
 
     code = decrypt_strings(code, encrypted_strings)

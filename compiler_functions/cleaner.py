@@ -18,24 +18,29 @@ def raise_errors_and_warnings(code):
     io_functions = ["print", "input"]
     io_warning = "When performing io-operations, use cout and cin instead of the 'print' and 'input' functions respectively"
 
+    function_definitions = ["def", "lambda"]
+    function_error = (
+        "When defining a function, use the 'fn' keyword instead of 'def' or 'lambda'"
+    )
+
+    not_operator = "<>"
+    not_error = "When checking for inequality, use the '<>' operator instead of '!='"
+
     for operator in shifting_operators:
         if operator in code:
-            raise ShiftError(shifting_error)
+            raise SyntaxError(shifting_error)
 
     for function in io_functions:
         if function in code:
-            warn(AlternateIOWarning(io_warning))
+            warn(SyntaxWarning(io_warning))
+
+    for definition in function_definitions:
+        if definition in code:
+            warn(SyntaxWarning(function_error))
+
+    if not_operator in code:
+        warn(SyntaxWarning(not_error))
 
 
 def get_imports():
     return "from qbstd import *\r\n\n"
-
-
-class ShiftError(Exception):
-    def __init__(self, message):
-        self.message = message
-
-
-class AlternateIOWarning(SyntaxWarning):
-    def __init__(self, message):
-        self.message = message

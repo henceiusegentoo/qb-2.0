@@ -1,4 +1,8 @@
+from dataclasses import dataclass
+
+
 collection = list | tuple
+
 
 class Some[T]:
     def __init__(self, value: T):
@@ -7,5 +11,43 @@ class Some[T]:
     def unwrap(self) -> T:
         return self.value
 
+
 maybe = Some | None
-either = Some | Exception 
+either = Some | Exception
+
+
+@dataclass()
+class infinite_range:
+    """Returns an object that can be used similar to a normal range object, but with no end."""
+
+    start: int = 0
+    step: int = 1
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        self.start += self.step
+        return self.start - self.step
+
+    def __getitem__(self, key):
+        if isinstance(key, slice):
+            start = key.start if key.start else self.start
+            stop = key.stop if key.stop else float("inf")
+            step = key.step if key.step else self.step
+
+            return [self.start + i * self.step for i in range(start, stop, step)]
+        else:
+            return self.start + key * self.step
+
+    def __len__(self):
+        return float("inf")
+
+    def __repr__(self):
+        return f"infinite_range(start={self.start}, step={self.step})"
+
+    def __str__(self):
+        return f"range({self.start}, inf)"
+
+    def __contains__(self, item):
+        return (item - self.start) % self.step == 0
