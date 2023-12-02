@@ -1,6 +1,8 @@
 import sys
 import os
 
+from pathlib import Path
+
 from compiler_functions.pipe_operator import manage_pipes
 from compiler_functions.string_cryptography import encrypt_strings, decrypt_strings
 from compiler_functions.cleaner import preprocess
@@ -8,19 +10,66 @@ from compiler_functions.keyword_replacement import better_range, replace_keyword
 
 
 def main(args):
-    match args:
-        case []:
-            print("No file specified")
-            exit()
+    if len(args) == 0:
+        print("No file specified.")
+        return
 
-        case _:
-            file = args[0]
-            path = os.path.abspath(file)
+    file = args[0]
 
-            if not os.path.exists(path):
-                print("File not found")
-                exit()
+    if not file.endswith(".qb"):
+        print("File must be a .qb file")
+        return
 
+    path = os.path.abspath(file)
+
+    if not os.path.exists(path):
+        print("File not found")
+        return
+
+    try:
+        code = compile_to_qb(path)
+
+        marked_for_deletion = []
+
+        dirname = os.path.dirname(path)
+        sys.path = [dirname] + sys.path
+
+        for lib_path in Path(dirname).rglob("*.qb"):
+            lib_path = str(lib_path)
+
+            if lib_path == path:
+                continue
+
+            lib_code = compile_to_qb(lib_path)
+
+            lib_path = lib_path.replace(".qb", ".py")
+            write(lib_path, lib_code)
+
+            marked_for_deletion.append(lib_path)
+
+        exec(code)
+
+        for file in marked_for_deletion:
+            os.remove(file)
+
+    except Exception as e:
+        print(e)
+
+        for file in marked_for_deletion:
+            os.remove(file)
+
+
+def read(path):
+    with open(path, "r") as file:
+        return file.read()
+
+
+def write(path, content):
+    with open(path, "w") as file:
+        file.write(content)
+
+
+def compile_to_qb(path):
     code = read(path)
 
     encrypted = encrypt_strings(code)
@@ -34,17 +83,7 @@ def main(args):
 
     code = decrypt_strings(code, encrypted_strings)
 
-    exec(code)
-
-
-def read(path):
-    with open(path, "r") as file:
-        return file.read()
-
-
-def write(path, content):
-    with open(path, "w") as file:
-        file.write(content)
+    return code
 
 
 if __name__ == "__main__":

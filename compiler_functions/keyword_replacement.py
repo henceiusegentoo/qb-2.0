@@ -2,7 +2,7 @@ import re as regex
 
 
 def replace_keywords(code):
-    definition_regex = r"\b(fn)\s+(\w+\s+\()\b"
+    definition_regex = r"\b(fn)\s+(\w+\s*\()"
     lambda_regex = r"fn\s*([^->]*)->"
     up_one_regex = r"(\w+)\s?\+\+"
     down_one_regex = r"(\w+)\s?\-\-"

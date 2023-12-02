@@ -49,4 +49,4 @@ def raise_errors_and_warnings(code):
 
 
 def get_imports():
-    return "from qbstd import *\r\n\n"
+    return "from qbstd import *\r\n\n\n"
