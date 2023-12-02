@@ -11,7 +11,7 @@ class PipeTransformer(ast.NodeTransformer):
             if isinstance(node.right, ast.Call):
                 node.right.args.append(left)
                 return node.right
-            elif isinstance(node.right, ast.Name):
+            elif isinstance(node.right, ast.expr):  # Change here
                 return ast.Call(func=node.right, args=[left], keywords=[])
             else:
                 raise TypeError(get_pipe_error_text("right"))
@@ -23,13 +23,12 @@ class PipeTransformer(ast.NodeTransformer):
             if isinstance(node.left, ast.Call):
                 node.left.args.append(right)
                 return node.left
-            elif isinstance(node.left, ast.Name):
+            elif isinstance(node.left, ast.expr):  # Change here
                 return ast.Call(func=node.left, args=[right], keywords=[])
             else:
                 raise TypeError(get_pipe_error_text("left"))
         
         return self.generic_visit(node)
-
 
 def manage_pipes(code: str) -> str:
     tree = ast.parse(code)

@@ -26,10 +26,10 @@ def main(args):
         print("File not found")
         return
 
+    marked_for_deletion = []
+
     try:
         code = compile_to_qb(path)
-
-        marked_for_deletion = []
 
         dirname = os.path.dirname(path)
         sys.path = [dirname] + sys.path
