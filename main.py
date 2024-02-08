@@ -8,6 +8,7 @@ from compiler_functions.string_cryptography import encrypt_strings, decrypt_stri
 from compiler_functions.cleaner import preprocess
 from compiler_functions.keyword_replacement import better_range, replace_keywords
 
+from qbstd import *
 
 def main(args):
     if len(args) == 0:
@@ -27,7 +28,7 @@ def main(args):
         return
 
     marked_for_deletion = []
-
+    
     try:
         code = compile_to_qb(path)
 
