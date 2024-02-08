@@ -54,10 +54,10 @@ def main(args):
             os.remove(file)
 
     except Exception as e:
-        print(e)
-
         for file in marked_for_deletion:
             os.remove(file)
+        
+        raise e
 
 
 def read(path):
@@ -74,6 +74,7 @@ def compile_to_qb(path):
     code = read(path)
 
     encrypted = encrypt_strings(code)
+
     code = encrypted[0]
     encrypted_strings = encrypted[1]
 
