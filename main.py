@@ -8,6 +8,7 @@ from compiler_functions.pipe_operator import manage_pipes
 from compiler_functions.string_cryptography import encrypt_strings, decrypt_strings
 from compiler_functions.cleaner import preprocess
 from compiler_functions.keyword_replacement import better_range, replace_keywords
+from compiler_functions.multi_line_lambda import multi_line_lambda
 
 from qbstd import *
 
@@ -29,7 +30,7 @@ def main(args):
         return
 
     marked_for_deletion = []
-    
+
     try:
         code = compile_to_qb(path)
 
@@ -50,6 +51,8 @@ def main(args):
             marked_for_deletion.append(lib_path)
 
         # compile code and write errors to stderr
+        max_c_int = 2147483647
+        sys.setrecursionlimit(max_c_int)
         exec(code, globals())
 
         for file in marked_for_deletion:
@@ -66,7 +69,7 @@ def main(args):
         pycache = os.path.join(dirname, "__pycache__")
         if os.path.exists(pycache):
             shutil.rmtree(pycache)
-        
+
         raise e
 
 
@@ -89,6 +92,7 @@ def compile_to_qb(path):
     encrypted_strings = encrypted[1]
 
     code = preprocess(code)
+    code = multi_line_lambda(code)
     code = replace_keywords(code)
     code = better_range(code)
     code = manage_pipes(code)

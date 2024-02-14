@@ -1,7 +1,6 @@
 import re as regex
 import time
 import random
-from turtle import st
 
 
 def encrypt_strings(code: str):
