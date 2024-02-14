@@ -1,4 +1,5 @@
 import sys
+import shutil
 import os
 
 from pathlib import Path
@@ -54,9 +55,17 @@ def main(args):
         for file in marked_for_deletion:
             os.remove(file)
 
+        pycache = os.path.join(dirname, "__pycache__")
+        if os.path.exists(pycache):
+            shutil.rmtree(pycache)
+
     except Exception as e:
         for file in marked_for_deletion:
             os.remove(file)
+
+        pycache = os.path.join(dirname, "__pycache__")
+        if os.path.exists(pycache):
+            shutil.rmtree(pycache)
         
         raise e
 
