@@ -1,3 +1,4 @@
+from posixpath import abspath
 import sys
 import shutil
 import os
@@ -50,9 +51,11 @@ def main(args):
 
             marked_for_deletion.append(lib_path)
 
-        # compile code and write errors to stderr
+        # Get code ready to be executed
         max_c_int = 2147483647
         sys.setrecursionlimit(max_c_int)
+        sys.argv = [path] + args[1:]
+
         exec(code, globals())
 
         for file in marked_for_deletion:
