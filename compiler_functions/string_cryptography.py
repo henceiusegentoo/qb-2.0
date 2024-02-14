@@ -1,6 +1,7 @@
 import re as regex
 import time
 import random
+from turtle import st
 
 
 def encrypt_strings(code: str):
@@ -13,27 +14,26 @@ def encrypt_strings(code: str):
     encrypted_strings = {}
 
     for fstring in fstrings:
-        # Extract parts within curly braces
-        expressions = regex.findall(r"{(.*?)}", fstring)
         # Split fstring into separate strings, excluding parts within curly braces
-        parts = regex.split(r"{.*?}", fstring)
+
+        fstring_content = fstring[2:-1]
+        parts = regex.split(r"{.*?}", fstring_content)
 
         for part in parts:
+            if part.strip() == "":
+                continue
+
             part_id = f"part_{time.time_ns()}_{random.randint(0, 1000000)}"
 
-            if part == parts[0]:
-                part_id = f"'{part_id}"
-
-            if part == parts[-1]:
-                part_id = f"{part_id}'"
-                
             encrypted_strings[part_id] = part
             code = code.replace(part, part_id)
 
     for string in strings:
-        string_id = f"'str_{time.time_ns()}_{random.randint(0, 1000000)}'"
-        encrypted_strings[string_id] = string
-        code = code.replace(string, string_id)
+        string_content = string[1:-1]
+        string_id = f"str_{time.time_ns()}_{random.randint(0, 1000000)}"
+
+        encrypted_strings[string_id] = string_content
+        code = code.replace(string_content, string_id)
 
     return code, encrypted_strings
 
@@ -42,7 +42,7 @@ def decrypt_strings(code: str, encrypted_strings: dict):
     """Decrypts strings in code"""
 
     # Reinsert curly braces
-    fstring_ids = [id for id in encrypted_strings.keys() if id.startswith("part_")]
+    fstring_ids = [id_ for id_ in encrypted_strings.keys() if id_.startswith("part_")]
     for fstring_id in fstring_ids:
         expressions = regex.findall(r"{(.*?)}", encrypted_strings[fstring_id])
         for expr in expressions:

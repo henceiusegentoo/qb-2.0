@@ -48,7 +48,8 @@ def main(args):
 
             marked_for_deletion.append(lib_path)
 
-        exec(code)
+        # compile code and write errors to stderr
+        exec(code, globals())
 
         for file in marked_for_deletion:
             os.remove(file)

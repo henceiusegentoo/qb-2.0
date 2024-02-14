@@ -3,7 +3,6 @@ from warnings import warn
 
 def preprocess(code):
     raise_errors_and_warnings(code)
-    code = get_imports() + code
 
     code = code.replace("|>", ">>")
     code = code.replace("<|", "<<")
@@ -46,7 +45,3 @@ def raise_errors_and_warnings(code):
 
     if range_usage in code:
         warn(SyntaxWarning(range_error))
-
-
-def get_imports():
-    return "from qbstd import *\r\n\n\n"
