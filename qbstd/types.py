@@ -32,7 +32,7 @@ class collection():
             return self
 
         return collection(func(self[0]), *collection(*self[1:]).map(func))
-    
+
     def filter(self, func):
         if len(self) == 0:
             return self
@@ -41,31 +41,34 @@ class collection():
             return collection(self[0], *collection(*self[1:]).filter(func))
         else:
             return collection(*collection(*self[1:]).filter(func))
-        
+
+    def of(iterable):
+        return collection(*iterable)
+
     def __iter__(self):
         return iter(self.args)
-    
+
     def __getitem__(self, key):
         return self.args[key]
-    
+
     def __len__(self):
         return len(self.args)
-    
+
     def __repr__(self):
         return f"collection{self.args}"
-    
+
     def __str__(self):
         return f"{self.args}"
-    
+
     def __contains__(self, item):
         return item in self.args
-    
+
     def __eq__(self, other):
         return self.args == other.args
-    
+
     def __ne__(self, other):
         return self.args != other.args
-    
+
     def __add__(self, other):
         return collection(*self.args, *other.args)
 

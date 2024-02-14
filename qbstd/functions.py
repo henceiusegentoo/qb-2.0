@@ -7,7 +7,3 @@ def head(xs: list) -> list:
 
 def tail(xs: list) -> list:
     return xs[1:]
-
-
-def collection_from(iterable):
-    return collection(*iterable)
