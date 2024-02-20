@@ -10,8 +10,8 @@ class Some[T]:
         return self.value
 
 
-maybe = Some | None
-either = Some | Exception
+type maybe = Some | None
+type either = Some | Exception
 
 
 class collection():
