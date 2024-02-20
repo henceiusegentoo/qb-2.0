@@ -15,7 +15,7 @@ type either = Some | Exception
 
 
 class collection():
-    """A lazy evaluated collection, that behaves like a list, but immutable."""
+    """A lazy evaluated collection, that behaves like a list, but immutable with some neat additional methods."""
 
     def __init__(self, *args):
         self.args = args
