@@ -8,7 +8,7 @@ from pathlib import Path
 from compiler_functions.pipe_operator import manage_pipes
 from compiler_functions.string_cryptography import encrypt_strings, decrypt_strings
 from compiler_functions.cleaner import preprocess
-from compiler_functions.keyword_replacement import better_range, replace_keywords
+from compiler_functions.keyword_replacement import better_range, replace_keywords, entry_point
 from compiler_functions.multi_line_lambda import multi_line_lambda
 
 from qbstd import *
@@ -69,6 +69,8 @@ def main(args):
         for file in marked_for_deletion:
             os.remove(file)
 
+        dirname = os.path.dirname(path)
+
         pycache = os.path.join(dirname, "__pycache__")
         if os.path.exists(pycache):
             shutil.rmtree(pycache)
@@ -96,6 +98,7 @@ def compile_to_qb(path):
 
     code = preprocess(code)
     code = multi_line_lambda(code)
+    code = entry_point(code)
     code = replace_keywords(code)
     code = better_range(code)
     code = manage_pipes(code)

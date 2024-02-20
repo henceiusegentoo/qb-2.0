@@ -41,6 +41,12 @@ class collection():
             return collection(self[0], *collection(*self[1:]).filter(func))
         else:
             return collection(*collection(*self[1:]).filter(func))
+        
+    def head(self):
+        return self[0]
+    
+    def tail(self):
+        return collection(*self[1:])
 
     def of(iterable):
         return collection(*iterable)
