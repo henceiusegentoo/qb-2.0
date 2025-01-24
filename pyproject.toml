@@ -1,5 +1,5 @@
 [project]
-name = "qb-2-0"
+name = "qb"
 version = "0.1.0"
 description = ""
 authors = [
@@ -8,11 +8,11 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "astunparse (>=1.6.3,<2.0.0)"
 ]
 
-[tool.poetry]
-packages = [{include = "qb_2"}]
-
+[poetry.tool]
+package-mode = false
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
