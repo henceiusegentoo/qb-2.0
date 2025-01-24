@@ -51,8 +51,7 @@ def main(args):
             marked_for_deletion.append(lib_path)
 
         # Get code ready to be executed
-        max_c_int = 2147483647
-        sys.setrecursionlimit(max_c_int)
+        sys.setrecursionlimit(sys.maxsize)
         sys.argv = [path] + args[1:]
 
         exec(code, globals())
