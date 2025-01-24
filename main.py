@@ -1,15 +1,14 @@
-from posixpath import abspath
 import sys
 import shutil
 import os
 
 from pathlib import Path
 
-from compiler_functions.pipe_operator import manage_pipes
-from compiler_functions.string_cryptography import encrypt_strings, decrypt_strings
-from compiler_functions.cleaner import preprocess
-from compiler_functions.keyword_replacement import better_range, replace_keywords, entry_point
-from compiler_functions.multi_line_lambda import multi_line_lambda
+from compiler_functions import manage_pipes
+from compiler_functions import encrypt_strings, decrypt_strings
+from compiler_functions import preprocess
+from compiler_functions import better_range, replace_keywords, entry_point
+from compiler_functions import multi_line_lambda
 
 from qbstd import *
 

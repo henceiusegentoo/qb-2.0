@@ -7,8 +7,8 @@ def encrypt_strings(code: str):
     """Encrypts strings in code"""
 
     # find all strings
-    strings = regex.findall(r"[\"'].*?[\"']", code)
-    fstrings = regex.findall(r"f[\"'].*?[\"']", code)
+    strings = regex.findall(r"[\"'].*[\"']", code)
+    fstrings = regex.findall(r"f[\"'].*[\"']", code)
 
     encrypted_strings = {}
 
@@ -16,7 +16,7 @@ def encrypt_strings(code: str):
         # Split fstring into separate strings, excluding parts within curly braces
 
         fstring_content = fstring[2:-1]
-        parts = regex.split(r"{.*?}", fstring_content)
+        parts = regex.split(r"{.*}", fstring_content)
 
         for part in parts:
             if part.strip() == "":
