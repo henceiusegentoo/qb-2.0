@@ -2,6 +2,7 @@ import unittest
 
 from qb.compiler_functions.string_cryptography import encrypt_strings, decrypt_strings
 
+
 class TestStringCryptography(unittest.TestCase):
     def test_no_string(self):
         code = """
@@ -26,10 +27,11 @@ class TestStringCryptography(unittest.TestCase):
         cout('Hello')
         cin('Enter your age: ')
         """
-        
+
         code, encrypted_strings = encrypt_strings(code)
 
         self.assertEqual(decrypt_strings(code, encrypted_strings), code)
+
 
 if __name__ == '__main__':
     unittest.main()
