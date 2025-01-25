@@ -1,6 +1,3 @@
-from .types import *
-
-
 def head[T](xs: T) -> T:
     return xs[0]
 

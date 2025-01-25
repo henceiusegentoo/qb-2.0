@@ -47,14 +47,14 @@ def entry_point(code):
     if len(entry_points) > 1:
         raise Exception("Multiple entry points found")
 
-    entry_point = entry_points[0]
-    args = entry_point.group(1)
+    entry_point_found = entry_points[0]
+    args = entry_point_found.group(1)
 
     if args is None:
         args = "()"
 
     next_line = ""
-    for c in code[entry_point.end():]:
+    for c in code[entry_point_found.end():]:
         if c == "\n":
             break
 
@@ -67,7 +67,10 @@ def entry_point(code):
 
     function_name = signature[0].group(2)[:-1]
 
-    idiom = f"\nif __name__ == \"__main__\":\n\t{function_name}{args}"
+    # quick and dirty fix
+    poetry___name__ = "qb.__main__"
+
+    idiom = f"\nif __name__ == \"{poetry___name__}\":\n\t{function_name}{args}"
 
     code += idiom
     code = code.replace("@entrypoint", "")

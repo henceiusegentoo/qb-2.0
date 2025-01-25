@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from warnings import warn
 
 
 class Some[T]:
@@ -47,7 +48,11 @@ class collection():
     def tail(self):
         return collection(*self[1:])
 
+    @staticmethod
     def of(iterable):
+        if hasattr(iterable, "__len__"):
+            warn("Passing an infinite range to collection.of will result in an infinite loop.")
+
         return collection(*iterable)
 
     def __iter__(self):
