@@ -50,7 +50,7 @@ class collection():
 
     @staticmethod
     def of(iterable):
-        if hasattr(iterable, "__len__"):
+        if hasattr(iterable, "__len__") and iterable.__len__() == float("inf"):
             warn("Passing an infinite range to collection.of will result in an infinite loop.")
 
         return collection(*iterable)
