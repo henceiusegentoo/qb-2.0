@@ -9,18 +9,18 @@ class TestStringCryptography(unittest.TestCase):
         print(1 + 2)
         """
 
-        code, encrypted_strings = encrypt_strings(code)
+        encrypted_code, encrypted_strings = encrypt_strings(code)
 
-        self.assertEqual(decrypt_strings(code, encrypted_strings), code)
+        self.assertEqual(decrypt_strings(encrypted_code, encrypted_strings), code)
 
     def test_single_string(self):
         code = """
         cout('Hello')
         """
 
-        code, encrypted_strings = encrypt_strings(code)
+        encrypted_code, encrypted_strings = encrypt_strings(code)
 
-        self.assertEqual(decrypt_strings(code, encrypted_strings), code)
+        self.assertEqual(decrypt_strings(encrypted_code, encrypted_strings), code)
 
     def test_two_strings(self):
         code = """
@@ -28,9 +28,9 @@ class TestStringCryptography(unittest.TestCase):
         cin('Enter your age: ')
         """
 
-        code, encrypted_strings = encrypt_strings(code)
+        encrypted_code, encrypted_strings = encrypt_strings(code)
 
-        self.assertEqual(decrypt_strings(code, encrypted_strings), code)
+        self.assertEqual(decrypt_strings(encrypted_code, encrypted_strings), code)
 
 
 if __name__ == '__main__':
