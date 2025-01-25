@@ -12,7 +12,12 @@ dependencies = [
 ]
 
 [poetry.tool]
-package-mode = false
+packages = [
+    {include ="qb"}
+]
+
+[tool.poetry.scripts]
+qb = "qb.__main__:main"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
