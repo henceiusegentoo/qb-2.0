@@ -1,5 +1,4 @@
 import ast
-import astunparse
 
 
 class PipeTransformer(ast.NodeTransformer):
@@ -35,7 +34,7 @@ def manage_pipes(code: str) -> str:
     PipeTransformer().visit(tree)
     ast.fix_missing_locations(tree)
 
-    return astunparse.unparse(tree)
+    return ast.unparse(tree)
 
 def get_pipe_error_text(side: str) -> str:
     op = "|>" if side == "right" else "<|"
