@@ -22,7 +22,7 @@ def raise_errors_and_warnings(code):
         "When defining a function, use the 'fn' keyword instead of 'def' or 'lambda' like so: 'fn x -> x ** 2'"
     )
 
-    not_operator = "<>"
+    not_operator = "!="
     not_error = "When checking for inequality, use the '<>' operator instead of '!='"
 
     range_usage = "range"
