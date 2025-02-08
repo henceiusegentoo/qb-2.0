@@ -22,5 +22,5 @@ poetry install
 ### Building and Installation
 ```sh
 poetry build --clean # build project
-pipx install ./dist/qb-[version]-py3-none-any.whl # install qb on your machine
+pipx install ./dist/lsqbc-[version]-py3-none-any.whl # install qb on your machine
 ```
