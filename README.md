@@ -1,6 +1,5 @@
-# lsqbc
+# [lsqbc](https://pypi.org/project/lsqbc/)
 qb is a functional programming language written in python
-[Package info](https://pypi.org/project/lsqbc/)
 
 ## Installation from pypi
 ```sh
