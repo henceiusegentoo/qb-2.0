@@ -14,6 +14,7 @@ def encrypt_strings(code: str):
 
     for fstring in fstrings:
         # Split fstring into separate strings, excluding parts within curly braces
+        # Needs fixing
 
         fstring_content = fstring[2:-1]
         parts = regex.split(r"{.*}", fstring_content)

@@ -1,10 +1,10 @@
-# [lsqbc](https://pypi.org/project/lsqbc/)
+# [qb](https://pypi.org/project/lsqbc/)
 qb is a functional programming language written in python
 
 ## Installation from pypi
 ```sh
 pip install pipx # install pipx
-pipx install lsqbc
+pipx install qb
 ```
 
 ## Building from source
@@ -22,5 +22,5 @@ poetry install
 ### Building and Installation
 ```sh
 poetry build --clean # build project
-pipx install ./dist/lsqbc-[version]-py3-none-any.whl # install qb on your machine
+pipx install ./dist/qb-[version]-py3-none-any.whl # install qb on your machine
 ```

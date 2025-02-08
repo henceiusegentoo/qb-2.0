@@ -1,5 +1,5 @@
 [project]
-name = "lsqbc"
+name = "qb"
 dynamic = [ "version" ]
 description = "A functional programming language"
 authors = [
@@ -11,10 +11,16 @@ dependencies = [
 readme="README.md"
 
 [tool.poetry]
-packages = [
-    {include = "qb",from = "."}
-]
-version = "0.1.1"
+version = "0.0.0"
+
+[tool.poetry-dynamic-versioning]
+enable = true
+bump = true
+format = "{base}"
 
 [project.scripts]
 qb = "qb.__main__:main"
+
+[build-system]
+requires = ["poetry-core>=1.0.0", "poetry-dynamic-versioning>=1.0.0,<2.0.0"]
+build-backend = "poetry_dynamic_versioning.backend"
