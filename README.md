@@ -1,9 +1,14 @@
 # Setup:
-1. Install pipx (`pip install pipx`)
-2. Use pipx to install poetry (`pipx install poetry`)
-3. cd into the qb root
-4. Execute `poetry install` 
+```sh
+git clone https://github.com/henceiusegentoo/qb-2.0.git
+pip install pipx # install pipx
+pipx install poetry # use pipx to install poetry
+cd qb-2.0
+poetry install
+```
 
 # Building and Installation:
-1. Use `poetry build --clean` to build the project
-2. Use `pipx install ./dist/qb-[version]-py3-none-any.whl` to install qb to your machine
+```sh
+poetry build --clean # build project
+pipx install ./dist/qb-[version]-py3-none-any.whl # install qb on your machine
+```
