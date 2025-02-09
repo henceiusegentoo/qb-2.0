@@ -1,8 +1,30 @@
 import re as regex
 import time
 import random
+from multiprocessing.pool import ThreadPool
 
-from multiprocessing import pool
+
+def __encrypt_fstring(fstring: str) -> dict:
+    fstring_content = fstring[2:-1]
+    parts = regex.split(r"{.*}", fstring_content)
+    encrypted_parts = {}
+
+    for part in parts:
+        if part.strip() == "":
+            continue
+
+        part_id = f"part_{time.time_ns()}_{random.randint(0, 1000000)}"
+
+        encrypted_parts[part_id] = part
+
+    return encrypted_parts
+
+def __encrypt_string(string: str) -> dict:
+    string_content = string[1:-1]
+    string_id = f"str_{time.time_ns()}_{random.randint(0, 1000000)}"
+
+    return {string_id: string_content}
+
 
 def encrypt_strings(code: str):
     """Encrypts strings in code"""
@@ -11,46 +33,27 @@ def encrypt_strings(code: str):
     strings = regex.findall(r"[\"'].*[\"']", code)
     fstrings = regex.findall(r"f[\"'].*[\"']", code)
 
-    encrypted_strings = {}
+    encrypted = {}
 
-    for fstring in fstrings:
-        # Split fstring into separate strings, excluding parts within curly braces
-        # Needs fixing
+    with ThreadPool() as pool:
+        encrypted_fstrings = pool.map(__encrypt_fstring, fstrings)
+        encrypted_strings = pool.map(__encrypt_string, strings)
 
-        fstring_content = fstring[2:-1]
-        parts = regex.split(r"{.*}", fstring_content)
+    # flatten list of dicts
+    encrypted_fstrings = {k: v for d in encrypted_fstrings for k, v in d.items()}
+    encrypted_strings = {k: v for d in encrypted_strings for k, v in d.items()}
 
-        for part in parts:
-            if part.strip() == "":
-                continue
+    encrypted.update(encrypted_fstrings)
+    encrypted.update(encrypted_strings)
 
-            part_id = f"part_{time.time_ns()}_{random.randint(0, 1000000)}"
+    for id_, content in encrypted.items():
+        code = code.replace(content, id_)
 
-            encrypted_strings[part_id] = part
-            code = code.replace(part, part_id)
-
-    for string in strings:
-        string_content = string[1:-1]
-        string_id = f"str_{time.time_ns()}_{random.randint(0, 1000000)}"
-
-        encrypted_strings[string_id] = string_content
-        code = code.replace(string_content, string_id)
-
-    return code, encrypted_strings
+    return code, encrypted
 
 
 def decrypt_strings(code: str, encrypted_strings: dict):
     """Decrypts strings in code"""
-
-    # Reinsert curly braces
-    fstring_ids = [id_ for id_ in encrypted_strings.keys() if id_.startswith("part_")]
-    for fstring_id in fstring_ids:
-        expressions = regex.findall(r"{(.*?)}", encrypted_strings[fstring_id])
-        for expr in expressions:
-            code = code.replace(
-                fstring_id,
-                fstring_id.replace(encrypted_strings[fstring_id], "{" + expr + "}"),
-            )
 
     for string_id, original_string in encrypted_strings.items():
         code = code.replace(string_id, original_string)
