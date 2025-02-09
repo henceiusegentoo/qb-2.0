@@ -1,61 +1,61 @@
 import re as regex
 import time
 import random
+
+from hashlib import md5
 from multiprocessing.pool import ThreadPool
+from typing import Any
 
 
-def __encrypt_fstring(fstring: str) -> dict:
+def __encrypt_fstring(fstring: str) -> list[tuple[str, str | Any]]:
     fstring_content = fstring[2:-1]
     parts = regex.split(r"{.*}", fstring_content)
-    encrypted_parts = {}
+    encrypted_parts = []
 
     for part in parts:
         if part.strip() == "":
             continue
 
-        part_id = f"part_{time.time_ns()}_{random.randint(0, 1000000)}"
+        part_id = md5(part.encode()).hexdigest()
 
-        encrypted_parts[part_id] = part
+        encrypted_parts.append((part_id, part))
 
     return encrypted_parts
 
-def __encrypt_string(string: str) -> dict:
+def __encrypt_string(string: str) -> list[tuple[str, str]]:
     string_content = string[1:-1]
-    string_id = f"str_{time.time_ns()}_{random.randint(0, 1000000)}"
+    string_id = md5(string_content.encode()).hexdigest()
 
-    return {string_id: string_content}
+    return [(string_id, string_content)]
 
 
-def encrypt_strings(code: str):
+def encrypt_strings(code: str) -> tuple[str, list[tuple[str, str]]]:
     """Encrypts strings in code"""
 
     # find all strings
     strings = regex.findall(r"(?<!f)[\"'].*[\"']", code)
     fstrings = regex.findall(r"f[\"'].*[\"']", code)
 
-    encrypted = {}
+    encrypted: list[tuple[str, str]] = []
 
     with ThreadPool() as pool:
         encrypted_fstrings = pool.map(__encrypt_fstring, fstrings)
         encrypted_strings = pool.map(__encrypt_string, strings)
 
-    # flatten list of dicts
-    encrypted_fstrings = {k: v for d in encrypted_fstrings for k, v in d.items()}
-    encrypted_strings = {k: v for d in encrypted_strings for k, v in d.items()}
+    # flatten list of lists
+    encrypted += [item for sublist in encrypted_fstrings for item in sublist]
+    encrypted += [item for sublist in encrypted_strings for item in sublist]
 
-    encrypted.update(encrypted_fstrings)
-    encrypted.update(encrypted_strings)
-
-    for id_, content in encrypted.items():
+    for id_, content in encrypted:
         code = code.replace(content, id_)
 
     return code, encrypted
 
 
-def decrypt_strings(code: str, encrypted_strings: dict):
+def decrypt_strings(code: str, encrypted_strings: list[tuple[str, str]]) -> str:
     """Decrypts strings in code"""
 
-    for string_id, original_string in encrypted_strings.items():
+    for string_id, original_string in encrypted_strings:
         code = code.replace(string_id, original_string)
 
     return code
