@@ -1,6 +1,6 @@
 [project]
 name = "qb"
-version = "0.1.21b"
+version = "0.1.22"
 description = "A functional programming language"
 authors = [
     {name = "henceiusegentoo",email = "61363222+henceiusegentoo@users.noreply.github.com"}
