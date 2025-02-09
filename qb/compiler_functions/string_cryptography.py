@@ -2,6 +2,7 @@ import re as regex
 import time
 import random
 
+from multiprocessing import pool
 
 def encrypt_strings(code: str):
     """Encrypts strings in code"""
