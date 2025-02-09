@@ -46,6 +46,8 @@ def encrypt_strings(code: str):
     encrypted.update(encrypted_fstrings)
     encrypted.update(encrypted_strings)
 
+    print(encrypted)
+
     for id_, content in encrypted.items():
         code = code.replace(content, id_)
 
