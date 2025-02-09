@@ -30,7 +30,7 @@ def encrypt_strings(code: str):
     """Encrypts strings in code"""
 
     # find all strings
-    strings = regex.findall(r"[\"'].*[\"']", code)
+    strings = regex.findall(r"(?<!f)[\"'].*[\"']", code)
     fstrings = regex.findall(r"f[\"'].*[\"']", code)
 
     encrypted = {}
