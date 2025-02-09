@@ -1,6 +1,4 @@
 import re as regex
-import time
-import random
 
 from hashlib import md5
 from multiprocessing.pool import ThreadPool
