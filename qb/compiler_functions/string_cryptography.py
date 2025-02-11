@@ -6,7 +6,7 @@ from typing import Any
 
 
 def __encrypt_fstring(fstring: str) -> list[tuple[str, str | Any]]:
-    fstring_content = fstring[2:-1]
+    fstring_content = fstring[1:]
     parts = regex.split(r"{.*}", fstring_content)
     encrypted_parts = []
 
@@ -21,10 +21,9 @@ def __encrypt_fstring(fstring: str) -> list[tuple[str, str | Any]]:
     return encrypted_parts
 
 def __encrypt_string(string: str) -> list[tuple[str, str]]:
-    string_content = string[1:-1]
-    string_id = md5(string_content.encode()).hexdigest()
+    string_id = md5(string.encode()).hexdigest()
 
-    return [(string_id, string_content)]
+    return [(string_id, string)]
 
 
 def encrypt_strings(code: str) -> tuple[str, list[tuple[str, str]]]:
