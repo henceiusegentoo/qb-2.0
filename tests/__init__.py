@@ -1,0 +1,2 @@
+from .compiler_functions import test_keyword_replacement
+from .compiler_functions import test_string_cryptography
