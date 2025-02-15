@@ -32,6 +32,27 @@ class TestStringCryptography(unittest.TestCase):
 
         self.assertEqual(decrypt_strings(encrypted_code, encrypted_strings), code)
 
+    def test_single_fstring(self):
+        code = """
+        cout(f'Hello {}', 4)
+        """
+
+        encrypted_code, encrypted_strings = encrypt_strings(code)
+
+        self.assertEqual(decrypt_strings(encrypted_code, encrypted_strings), code)
+
+    def test_two_fstrings(self):
+        code = """
+        name = 'Theo'
+        cout(f'Your name is {name}')
+
+        age = 69
+        cout(f'Your age is {}', age)
+        """
+
+        encrypted_code, encrypted_strings = encrypt_strings(code)
+
+        self.assertEqual(decrypt_strings(encrypted_code, encrypted_strings), code)
 
 if __name__ == '__main__':
     unittest.main()
