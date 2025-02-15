@@ -99,18 +99,16 @@ fn start():
     "another entrypoint |> cout"
 """
 
-        with pytest.raises(Exception) as e:
+        with pytest.raises(Exception, match='Multiple entry points found') as e:
             entry_point(code)
-            self.assertEqual(e, 'Multiple entry points found')
 
     def test_entry_point_without_function_signature(self):
         code = """
 @entrypoint
 """
 
-        with pytest.raises(Exception) as e:
+        with pytest.raises(Exception, match='No function signature found after entry point') as e:
             entry_point(code)
-            self.assertEqual(e, 'No function signature found after entry point')
 
 
 if __name__ == '__main__':
