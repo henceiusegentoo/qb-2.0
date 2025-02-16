@@ -26,13 +26,13 @@ cout('hello world')
 
     def test_left_pipe_operator(self):
         code = """
-age << cin
+cout << "hello world"
 """
 
         actual = manage_pipes(code)
 
         expected = """
-age = cin()
+cout('hello world')
 """
 
         self.assertEqual(actual, expected)
