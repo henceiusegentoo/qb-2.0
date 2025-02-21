@@ -2,7 +2,6 @@ import sys
 
 sys.dont_write_bytecode = True
 
-import multiprocessing
 import shutil
 import os
 
@@ -13,6 +12,7 @@ from .compiler_functions import encrypt_strings, decrypt_strings
 from .compiler_functions import preprocess
 from .compiler_functions import better_range, replace_keywords, entry_point
 from .compiler_functions import multi_line_lambda
+from .compiler_functions import transform_lists
 
 from .qbstd import *
 
@@ -106,6 +106,7 @@ def compile_to_qb(path):
     code = entry_point(code)
     code = replace_keywords(code)
     code = better_range(code)
+    code = transform_lists(code)
     code = manage_pipes(code)
 
     code = decrypt_strings(code, encrypted_strings)

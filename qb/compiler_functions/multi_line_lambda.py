@@ -2,6 +2,8 @@ import re as regex
 import random
 import time
 
+from hashlib import md5
+
 def multi_line_lambda(code):
     multiline_lambda_regex = r"fn\s+(.*)->\s*{\|([\S\s]*)\|}"
     match = regex.search(multiline_lambda_regex, code)
@@ -13,7 +15,7 @@ def multi_line_lambda(code):
     _vars = match.group(1)
     _code = match.group(2)
 
-    function_name = f"lambda_{time.time_ns()}_{random.randint(0, 1000000)}"
+    function_name = "__lambda" + md5(match.group(0).encode()).hexdigest()
 
     body = "{|" + _code + "|}"
 

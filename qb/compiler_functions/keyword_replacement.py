@@ -1,10 +1,12 @@
 import re as regex
 
-definition_regex = r"\b(fn)\s+(\w+\s*\()"
-lambda_regex = r"fn\s*([^->]*)->"
-up_one_regex = r"(\w+)\s?\+\+"
-down_one_regex = r"(\w+)\s?\-\-"
-not_equal_regex = r"<>"
+from multiprocessing.pool import ThreadPool
+
+definition_regex = regex.compile(r"\b(fn)\s+(\w+\s*\()")
+lambda_regex = regex.compile(r"fn\s*([^->]*)->")
+up_one_regex = regex.compile(r"(\w+)\s?\+\+")
+down_one_regex = regex.compile(r"(\w+)\s?--")
+not_equal_regex = regex.compile(r"<>")
 
 range_function_regex_two_groups = regex.compile(r"(\w+)\.\.(\w+)")
 range_function_regex_one_group = regex.compile(r"\.\.(\w+)")
@@ -12,28 +14,56 @@ range_function_regex_infinite = regex.compile(r"(\w+)\.\.")
 
 entry_point_regex = regex.compile(r"@entrypoint(\(.*\))?\s+")
 
+
+def __get_keyword_replacement_pair(r, code):
+    re = r[0]
+    sub = r[1]
+
+    pairs = []
+    matches = list(regex.finditer(re, code))
+
+    for match in matches:
+        _0 = match.group(0)
+        _1 = regex.sub(re, sub, _0)
+
+        pairs.append((_0, _1))
+
+    return pairs
+
 def replace_keywords(code):
-    code = regex.sub(definition_regex, r"def \2", code)
-    code = regex.sub(lambda_regex, r"lambda \1:", code)
-    code = regex.sub(up_one_regex, r"\1 += 1", code)
-    code = regex.sub(down_one_regex, r"\1 -= 1", code)
-    code = regex.sub(not_equal_regex, r"!=", code)
+    rules = [
+        (definition_regex, r"def \2"),
+        (lambda_regex, r"lambda \1:"),
+        (up_one_regex, r"\1 += 1"),
+        (down_one_regex, r"\1 -= 1"),
+        (not_equal_regex, r"!=")
+    ]
+
+    with ThreadPool() as pool:
+        found = pool.starmap(__get_keyword_replacement_pair, [(r, code) for r in rules])
+
+    found = [item for sublist in found for item in sublist]
+
+    for pair in found:
+        code = code.replace(pair[0], pair[1])
 
     return code
 
 
 def better_range(code):
-    if ".." not in code:
+    token = ".."
+
+    if token not in code:
         return code
 
     for b in regex.findall(range_function_regex_two_groups, code):
-        code = code.replace(f"{b[0]}..{b[1]}", f"range({b[0]}, {b[1]})")
+        code = code.replace(f"{b[0]}{token}{b[1]}", f"range({b[0]}, {b[1]})")
 
     for b in regex.findall(range_function_regex_one_group, code):
-        code = code.replace(f"..{b}", f"range({b})")
+        code = code.replace(f"{token}{b}", f"range({b})")
 
     for b in regex.findall(range_function_regex_infinite, code):
-        code = code.replace(f"{b}..", f"infinite_range({b})")
+        code = code.replace(f"{b}{token}", f"infinite_range({b})")
 
     return code
 

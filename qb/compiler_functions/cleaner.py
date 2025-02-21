@@ -1,4 +1,5 @@
 from warnings import warn
+from multiprocessing.pool import ThreadPool
 
 
 def preprocess(code):
@@ -10,38 +11,37 @@ def preprocess(code):
     return code
 
 
+def __raise_error(rule, code):
+    problem = rule[0]
+    exception = rule[1]
+
+    if any([p in code for p in problem]):
+        if isinstance(exception, SyntaxError):
+            raise exception
+
+        warn(exception)
+
 def raise_errors_and_warnings(code):
     shifting_operators = ["<<", ">>"]
-    shifting_error = "When bit shifting, use the 'lshift' and 'rshift' function instead of the '>>' and '<<' operators respectively"
+    shifting_error = SyntaxError("When bit shifting, use the 'lshift' and 'rshift' function instead of the '<<' and '>>' operators")
 
     io_functions = ["print", "input"]
-    io_warning = "When performing io-operations, use cout and cin instead of the 'print' and 'input' functions respectively"
+    io_warning = SyntaxWarning("When performing io-operations, use cout and cin instead of the 'print' and 'input' functions respectively")
 
     function_definitions = ["def", "lambda"]
-    function_error = (
+    function_error = SyntaxWarning(
         "When defining a function, use the 'fn' keyword instead of 'def' or 'lambda' like so: 'fn x -> x ** 2'"
     )
 
-    not_operator = "!="
-    not_error = "When checking for inequality, use the '<>' operator instead of '!='"
+    not_operator = ["!="]
+    not_error = SyntaxWarning("When checking for inequality, use the '<>' operator instead of '!='")
 
-    range_usage = "range"
-    range_error = "When generating a range, use the '..' operator instead of the range function like so: '1..10'"
+    rules = [
+        (shifting_operators, shifting_error),
+        (io_functions, io_warning),
+        (function_definitions, function_error),
+        (not_operator, not_error)
+    ]
 
-    for operator in shifting_operators:
-        if operator in code:
-            raise SyntaxError(shifting_error)
-
-    for function in io_functions:
-        if function in code:
-            warn(SyntaxWarning(io_warning))
-
-    for definition in function_definitions:
-        if definition in code:
-            warn(SyntaxWarning(function_error))
-
-    if not_operator in code:
-        warn(SyntaxWarning(not_error))
-
-    if range_usage in code:
-        warn(SyntaxWarning(range_error))
+    with ThreadPool() as pool:
+        pool.starmap(__raise_error, [(rule, code) for rule in rules])
