@@ -53,7 +53,7 @@ def replace_keywords(code):
 def better_range(code):
     token = ".."
 
-    if {token} not in code:
+    if token not in code:
         return code
 
     for b in regex.findall(range_function_regex_two_groups, code):
