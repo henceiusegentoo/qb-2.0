@@ -14,14 +14,14 @@ def __encrypt_fstring(fstring: str) -> list[tuple[str, str | Any]]:
         if part.strip() == "":
             continue
 
-        part_id = md5(part.encode()).hexdigest()
+        part_id = "__string" + md5(part.encode()).hexdigest()
 
         encrypted_parts.append((part_id, part))
 
     return encrypted_parts
 
 def __encrypt_string(string: str) -> list[tuple[str, str]]:
-    string_id = md5(string.encode()).hexdigest()
+    string_id = "__string" + md5(string.encode()).hexdigest()
 
     return [(string_id, string)]
 
