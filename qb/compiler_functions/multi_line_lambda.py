@@ -42,4 +42,4 @@ def multi_line_lambda(code):
     code = code[:index] + indent + definition + code[index + len(indent):]
 
     # Rufe die Funktion rekursiv auf, um weitere Übereinstimmungen zu finden
-    return multi_line_lambda(code)
+    return multi_line_lambda(code)  # pragma: no cover

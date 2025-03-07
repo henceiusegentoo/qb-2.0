@@ -55,4 +55,4 @@ class TestStringCryptography(unittest.TestCase):
         self.assertEqual(decrypt_strings(encrypted_code, encrypted_strings), code)
 
 if __name__ == '__main__':
-    unittest.main()
+    unittest.main()  # pragma: no cover
