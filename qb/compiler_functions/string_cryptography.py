@@ -1,7 +1,7 @@
 import re as regex
 
 from hashlib import md5
-from multiprocessing.pool import ThreadPool
+from multiprocessing.pool import Pool
 from typing import Any
 
 
@@ -35,7 +35,7 @@ def encrypt_strings(code: str) -> tuple[str, list[tuple[str, str]]]:
 
     encrypted: list[tuple[str, str]] = []
 
-    with ThreadPool() as pool:
+    with Pool() as pool:
         encrypted_fstrings = pool.map(__encrypt_fstring, fstrings)
         encrypted_strings = pool.map(__encrypt_string, strings)
 
