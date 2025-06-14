@@ -14,7 +14,7 @@ from .compiler_functions import better_range, replace_keywords, entry_point
 from .compiler_functions import multi_line_lambda
 from .compiler_functions import transform_lists
 
-from .qbstd import *
+from qb_runtime import *
 
 def main(args=None):
     if args is None:
