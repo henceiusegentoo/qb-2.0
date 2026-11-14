@@ -1,7 +1,5 @@
 import ast
 
-from ..qbstd.types import collection
-
 
 class ListTransformer(ast.NodeTransformer):
     def visit_List(self, node):
