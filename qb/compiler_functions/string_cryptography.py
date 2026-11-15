@@ -2,23 +2,7 @@ import re as regex
 
 from hashlib import md5
 from multiprocessing.pool import Pool
-from typing import Any
 
-
-def __encrypt_fstring(fstring: str) -> list[tuple[str, str | Any]]:
-    fstring_content = fstring[1:]
-    parts = regex.split(r"{.*}", fstring_content)
-    encrypted_parts = []
-
-    for part in parts:
-        if part.strip() == "":
-            continue
-
-        part_id = "__string" + md5(part.encode()).hexdigest()
-
-        encrypted_parts.append((part_id, part))
-
-    return encrypted_parts
 
 def __encrypt_string(string: str) -> list[tuple[str, str]]:
     string_id = "__string" + md5(string.encode()).hexdigest()
@@ -35,11 +19,14 @@ def encrypt_strings(code: str) -> tuple[str, list[tuple[str, str]]]:
 
     encrypted: list[tuple[str, str]] = []
 
+    # An f-string is hidden as a whole, prefix included, like any other string. Hiding only the text
+    # around its braces left `f<name>{...}<name>` behind, which the steps that parse the code as Python
+    # (lists, pipes) cannot read. What stands inside the braces is therefore plain Python, not qb.
     with Pool() as pool:
-        encrypted_fstrings = pool.map(__encrypt_fstring, fstrings)
+        encrypted_fstrings = pool.map(__encrypt_string, fstrings)
         encrypted_strings = pool.map(__encrypt_string, strings)
 
-    # flatten list of lists
+    # flatten list of lists; f-strings first, so that a string inside one is not replaced on its own
     encrypted += [item for sublist in encrypted_fstrings for item in sublist]
     encrypted += [item for sublist in encrypted_strings for item in sublist]
 
